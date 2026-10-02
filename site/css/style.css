@@ -102,3 +102,121 @@ a {
   border-radius: 8px;
   color: var(--muted);
 }
+
+/* Simulation 1: drag-and-drop command ordering */
+.sim1 {
+  border-style: solid;
+  color: var(--text);
+}
+
+.sim1 h2 {
+  margin: 0 0 8px;
+  font-size: 1.15rem;
+}
+
+.sim1 h3 {
+  margin: 0 0 8px;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.sim1 code,
+.chip {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.9rem;
+}
+
+.dnd {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.dropzone {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 260px;
+  padding: 12px;
+  background: var(--bg);
+  border: 2px dashed var(--border);
+  border-radius: 8px;
+}
+
+.dropzone.over {
+  border-color: var(--accent);
+}
+
+.placeholder {
+  margin: auto;
+  color: var(--muted);
+}
+
+.chip {
+  padding: 8px 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow-wrap: anywhere;
+  user-select: none;
+}
+
+.chip[draggable="true"] {
+  cursor: grab;
+}
+
+.chip:hover,
+.chip:focus-visible {
+  border-color: var(--accent);
+  outline: none;
+}
+
+.chip.bad {
+  border-color: #dc2626;
+}
+
+.chip.good {
+  border-color: #16a34a;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.actions button {
+  padding: 8px 16px;
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.actions button.secondary {
+  background: transparent;
+  color: var(--accent);
+}
+
+.feedback {
+  min-height: 1.5em;
+  margin: 12px 0 0;
+  font-weight: 600;
+}
+
+.feedback.error {
+  color: #dc2626;
+}
+
+.feedback.success {
+  color: #16a34a;
+}
+
+.actions button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
