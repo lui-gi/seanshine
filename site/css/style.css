@@ -104,17 +104,20 @@ a {
 }
 
 /* Simulation 1: drag-and-drop command ordering */
-.sim1 {
+.sim1,
+.sim2 {
   border-style: solid;
   color: var(--text);
 }
 
-.sim1 h2 {
+.sim1 h2,
+.sim2 h2 {
   margin: 0 0 8px;
   font-size: 1.15rem;
 }
 
-.sim1 h3 {
+.sim1 h3,
+.sim2 h3 {
   margin: 0 0 8px;
   font-size: 0.95rem;
   color: var(--muted);
@@ -219,4 +222,126 @@ a {
 .actions button:disabled {
   opacity: 0.5;
   cursor: default;
+}
+
+/* Simulation 2: drag-and-drop network diagram */
+.sim2 h3 {
+  margin-top: 16px;
+}
+
+.sim2 .bank {
+  flex-direction: row;
+  flex-wrap: wrap;
+  min-height: 104px;
+}
+
+.sim2 .chip,
+.node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.sim2 .bank .chip {
+  width: 130px;
+  height: 76px;
+}
+
+.icon {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.chip.selected {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+.net-scroll {
+  overflow-x: auto;
+}
+
+/* Fixed-size canvas: links, zones, nodes and slots are positioned in px. */
+.net {
+  position: relative;
+  width: 850px;
+  height: 455px;
+  margin: 0 auto;
+}
+
+.links {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 2;
+}
+
+.zone {
+  position: absolute;
+  width: 350px;
+  border: 2px solid var(--border);
+  border-radius: 8px;
+}
+
+.zone span {
+  position: absolute;
+  top: 4px;
+  left: 12px;
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.slot,
+.node {
+  position: absolute;
+  width: 130px;
+  height: 84px;
+  border-radius: 8px;
+}
+
+.node {
+  background: var(--surface);
+  color: var(--muted);
+}
+
+.slot {
+  padding: 2px;
+  background: var(--bg);
+  border: 2px dashed var(--border);
+}
+
+.slot .chip {
+  width: 100%;
+  height: 100%;
+  padding: 4px;
+}
+
+.slot.over,
+.slot:focus-visible {
+  border-color: var(--accent);
+  outline: none;
+}
+
+.slot.good {
+  border: 2px solid #16a34a;
+}
+
+.slot.bad {
+  border: 2px solid #dc2626;
 }
