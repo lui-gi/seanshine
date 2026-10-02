@@ -105,19 +105,22 @@ a {
 
 /* Simulation 1: drag-and-drop command ordering */
 .sim1,
-.sim2 {
+.sim2,
+.sim3 {
   border-style: solid;
   color: var(--text);
 }
 
 .sim1 h2,
-.sim2 h2 {
+.sim2 h2,
+.sim3 h2 {
   margin: 0 0 8px;
   font-size: 1.15rem;
 }
 
 .sim1 h3,
-.sim2 h3 {
+.sim2 h3,
+.sim3 h3 {
   margin: 0 0 8px;
   font-size: 0.95rem;
   color: var(--muted);
@@ -344,4 +347,217 @@ a {
 
 .slot.bad {
   border: 2px solid #dc2626;
+}
+
+/* Simulation 3: clickable network diagram with per-host logs */
+.sim3 h3 {
+  margin-top: 16px;
+}
+
+.host {
+  display: flex;
+  padding: 4px;
+  border: 2px solid var(--border);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.host:hover,
+.host:focus-visible {
+  border-color: var(--accent);
+  outline: none;
+}
+
+.host.selected {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+.host.good {
+  border-color: #16a34a;
+}
+
+.host.bad {
+  border-color: #dc2626;
+}
+
+.badge {
+  position: absolute;
+  top: -10px;
+  right: -8px;
+  padding: 0 6px;
+  border-radius: 10px;
+  color: #fff;
+  font-size: 0.7rem;
+  white-space: nowrap;
+}
+
+.badge.clean,
+.tag-btn.clean[aria-pressed="true"] {
+  background: #15803d;
+  border-color: #15803d;
+}
+
+.badge.infected,
+.tag-btn.infected[aria-pressed="true"] {
+  background: #b45309;
+  border-color: #b45309;
+}
+
+.badge.origin,
+.tag-btn.origin[aria-pressed="true"] {
+  background: #b91c1c;
+  border-color: #b91c1c;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 120px;
+  margin-top: 16px;
+  padding: 12px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.sim3 .panel-head h3 {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--text);
+}
+
+.panel-head h3 span,
+.panel-head p {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.panel-head p {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+}
+
+.tag-btn {
+  padding: 4px 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.tag-btn[aria-pressed="true"] {
+  color: #fff;
+  font-weight: 600;
+}
+
+.tag-btn:disabled {
+  cursor: default;
+}
+
+.log-scroll {
+  max-height: 340px;
+  overflow: auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.log {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.8rem;
+}
+
+.log td {
+  padding: 3px 8px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.log td:nth-child(-n + 2) {
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* Simulation 4: terminal on a web server */
+.sim4 {
+  border-style: solid;
+  color: var(--text);
+}
+
+.sim4 h2 {
+  margin: 0 0 8px;
+  font-size: 1.15rem;
+}
+
+.sim4 h3 {
+  margin: 16px 0 8px;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.sim4 code,
+.intel,
+.term {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.85rem;
+}
+
+.intel {
+  margin: 0;
+  padding: 12px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-left: 4px solid #d97706;
+  border-radius: 6px;
+  overflow-x: auto;
+}
+
+/* The terminal stays dark in both colour schemes. */
+.term {
+  height: 380px;
+  padding: 12px;
+  background: #0d1117;
+  border-radius: 6px;
+  color: #d1d7e0;
+  overflow: auto;
+  white-space: pre;
+  cursor: text;
+}
+
+.term-line {
+  display: flex;
+  gap: 8px;
+}
+
+.term-line span {
+  color: #4ade80;
+}
+
+.term-line input {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  outline: none;
+  color: inherit;
+  font: inherit;
 }
